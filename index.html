@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>
+  // ▼▼▼ COLE AQUI O LINK DO APLICATIVO (o que termina em /exec), entre as aspas ▼▼▼
+  var LINK_DO_APLICATIVO = 'COLE_AQUI_O_LINK_QUE_TERMINA_EM_/exec';
+  // ▲▲▲ Não mexa em mais nada deste arquivo ▲▲▲
+
+  var instalar = /[?&]instalar\b/.test(location.search);
+  var pronto = /\/exec\b/.test(LINK_DO_APLICATIVO) && LINK_DO_APLICATIVO.indexOf('COLE_AQUI') < 0;
+  if (instalar) {
+    // Tira o "?instalar" do endereço, para o atalho salvo abrir direto o aplicativo.
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  } else if (pronto) {
+    location.replace(LINK_DO_APLICATIVO);
+  }
+</script>
+<title>Chico Rezende</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#754769">
+<meta name="apple-mobile-web-app-title" content="Chico Rezende">
+<meta name="application-name" content="Chico Rezende">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:#f2f8f4; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:#333; }
+  .cartao { background:#fff; max-width:420px; width:calc(100% - 32px); margin:16px; padding:24px;
+            border-radius:16px; box-shadow:0 4px 18px rgba(0,0,0,.08); text-align:center; }
+  img { width:200px; max-width:70%; }
+  h1 { font-size:1.15rem; color:#754769; margin:12px 0 4px; }
+  p { margin:6px 0; line-height:1.45; }
+  a.botao { display:block; margin:18px 0 6px; padding:14px; border-radius:10px; background:#29a44f;
+            color:#fff; font-weight:700; text-decoration:none; font-size:1.05rem; }
+  .passos { text-align:left; background:#f2f8f4; border-radius:10px; padding:12px 14px; margin-top:16px; font-size:.95rem; }
+  .passos b { color:#754769; }
+  .passos ol { margin:6px 0 10px; padding-left:20px; }
+  .aviso { color:#b3261e; font-weight:700; }
+  .oculto { display:none; }
+</style>
+</head>
+<body>
+<div class="cartao">
+  <img src="logo.png" alt="Logo da E. E. Chico Rezende">
+  <h1>Monitoramento dos Alunos</h1>
+  <p id="faltaLink" class="aviso oculto">Esta página ainda não tem o link do aplicativo. Avise a direção.</p>
+  <p id="abrindo" class="oculto">Abrindo o aplicativo…</p>
+  <a id="botao" class="botao oculto" href="#">Abrir o aplicativo</a>
+
+  <div id="passos" class="passos oculto">
+    <p><b>Para colocar o ícone na tela inicial:</b></p>
+    <p><b>📱 Android</b> (no Chrome)</p>
+    <ol><li>Toque nos três pontinhos <b>⋮</b>, em cima, à direita.</li>
+        <li>Toque em <b>"Adicionar à tela inicial"</b> ou <b>"Instalar aplicativo"</b>.</li>
+        <li>Toque em <b>Adicionar</b> ou <b>Instalar</b>.</li></ol>
+    <p><b>🍎 iPhone</b> (no Safari)</p>
+    <ol><li>Toque em <b>Compartilhar</b> ⬆️, na barra de baixo.</li>
+        <li>Toque em <b>"Adicionar à Tela de Início"</b>.</li>
+        <li>Toque em <b>Adicionar</b>.</li></ol>
+    <p>Pronto! Toque no ícone <b>Chico Rezende</b> para abrir o aplicativo.</p>
+  </div>
+</div>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  if (!pronto) {
+    $('faltaLink').classList.remove('oculto');
+  } else {
+    $('botao').href = LINK_DO_APLICATIVO;
+    $('botao').classList.remove('oculto');
+    if (instalar) $('passos').classList.remove('oculto');
+    else $('abrindo').classList.remove('oculto');
+  }
+</script>
+</body>
+</html>
